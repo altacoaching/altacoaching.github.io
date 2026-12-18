@@ -377,3 +377,4 @@ document.querySelectorAll('.footer-bottom a[href="#top"]').forEach((link) => {
     });
   });
 });
+

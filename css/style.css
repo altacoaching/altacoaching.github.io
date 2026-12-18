@@ -1116,6 +1116,19 @@ details p { max-width: 700px; margin: 0 0 1.3rem; color: var(--color-muted); }
 .service-note strong { color: var(--color-accent); font: 400 1.25rem/1.1 var(--font-display); letter-spacing: .03em; }
 .service-note p { margin: 0; color: rgba(255,255,255,.88); line-height: 1.75; }
 .running-section-visual { display: none; }
+.strength-section-visual {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.strength-section-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 6px solid #fff;
+  box-shadow: 14px 16px 0 rgba(0, 74, 173, .16);
+}
+.strength-section-visual--gym img {
+  box-shadow: 14px 16px 0 rgba(252, 142, 76, .2);
+}
 .progression-lane--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .progression-lane--three li:nth-child(3) { border-right: 0; }
 
@@ -1519,7 +1532,7 @@ details p { max-width: 700px; margin: 0 0 1.3rem; color: var(--color-muted); }
     box-shadow: 12px 12px 0 var(--color-accent), var(--shadow-md);
   }
   .campaign-hero .hero-frame { background: #eef1f4; }
-  .campaign-hero .hero-frame img { object-fit: contain; object-position: center; }
+  .campaign-hero .hero-frame img { object-fit: cover; object-position: 50% 28%; }
   .campaign-hero .hero-tag { top: .75rem; left: .15rem; max-width: calc(100% - 1rem); }
   .campaign-hero .hero-caption { right: .15rem; bottom: 1rem; font-size: clamp(1.05rem, 5.3vw, 1.4rem); }
   .hero-orbit { inset: 45% 0 auto; width: 100%; }
@@ -1579,9 +1592,12 @@ details p { max-width: 700px; margin: 0 0 1.3rem; color: var(--color-muted); }
   .mobile-cta { font-size: .67rem; }
 
   .service-run-page .service-portrait { background: #eef1f4; }
-  .service-run-page .service-portrait img { object-fit: contain; object-position: center; }
+  .service-run-page .service-portrait img { object-fit: cover; object-position: 50% 35%; }
   .running-section-visual { display: block; margin-top: 1.5rem; }
   .running-section-visual img { width: 100%; height: auto; border: 5px solid #fff; box-shadow: 10px 12px 0 var(--color-primary); }
+  .strength-section-visual { margin-top: 1.5rem; }
+  .strength-section-visual img { border-width: 5px; box-shadow: 10px 12px 0 rgba(0, 74, 173, .16); }
+  .strength-section-visual--gym img { box-shadow: 10px 12px 0 rgba(252, 142, 76, .2); }
 
   .reveal {
     opacity: 0;
