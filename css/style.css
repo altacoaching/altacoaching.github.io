@@ -809,6 +809,16 @@ details p { max-width: 700px; margin: 0 0 1.3rem; color: var(--color-muted); }
   background: linear-gradient(145deg, transparent 44%, rgba(0,74,173,.2));
 }
 .campaign-hero .hero-frame img { object-position: 50% 34%; filter: saturate(.92) contrast(1.03); }
+.campaign-hero .hero-photo-reveal {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .8s .12s ease, transform 1s .12s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+.campaign-hero .hero-visual.reveal.is-visible .hero-photo-reveal {
+  opacity: 1;
+  transform: scale(1);
+}
 .campaign-hero .hero-number {
   top: -1rem;
   right: -.3rem;
@@ -1136,6 +1146,12 @@ details p { max-width: 700px; margin: 0 0 1.3rem; color: var(--color-muted); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .campaign-hero .hero-photo-reveal,
+  .campaign-hero .hero-visual.reveal.is-visible .hero-photo-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .contact-action-v34,
   .social-contact-v34 a { transition: none !important; }
 }
@@ -1773,3 +1789,4 @@ body.question-dialog-open { overflow: hidden; }
     background: linear-gradient(rgba(0,74,173,.045), rgba(0,74,173,.045)), var(--color-performance-gold-tint);
   }
 }
+
