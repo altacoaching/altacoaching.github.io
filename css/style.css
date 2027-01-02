@@ -2094,13 +2094,15 @@ body.question-dialog-open { overflow: hidden; }
   .home-page-v34 .campaign-hero .hero-caption { right: .15rem; }
 }
 
-/* Homepage: the line is decorative; the three steps never need JS to show. */
+/* Shared timeline for the homepage and the three sport pages. */
 .home-page-v34 #methode { padding-top: clamp(3rem, 5vw, 4.5rem); }
 .home-page-v34 #methode .after-heading { margin-bottom: clamp(1.65rem, 3.2vw, 3rem); }
+.discipline-method .method-timeline { margin-top: clamp(1.4rem, 3vw, 2.4rem); }
 .method-timeline {
   --method-marker: 2.8rem;
   --method-half: calc(var(--method-marker) / 2);
   --method-gap: clamp(1.4rem, 3.6vw, 3.6rem);
+  --method-column-center: calc((100% - 2 * var(--method-gap)) / 6);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -2114,19 +2116,18 @@ body.question-dialog-open { overflow: hidden; }
   content: "";
   position: absolute;
   z-index: -1;
-  inset-block-start: var(--method-half);
-  inset-inline-start: var(--method-half);
-  width: calc(2 * (100% + var(--method-gap)) / 3);
+  inset-block-start: calc(var(--method-half) - 1px);
+  inset-inline: var(--method-column-center);
   height: 2px;
   background: #e6eaf0;
 }
 .method-timeline::after {
   background: var(--color-accent);
-  transform: scaleX(var(--method-progress, 1));
   transform-origin: left center;
-  transition: transform 800ms cubic-bezier(.22, 1, .36, 1);
 }
-.method-stage { display: grid; align-content: start; gap: .9rem; min-width: 0; }
+.method-stage { position: relative; display: grid; align-content: start; justify-items: center; gap: .9rem; min-width: 0; text-align: center; }
+.method-stage:nth-child(2) { --method-delay: 180ms; }
+.method-stage:nth-child(3) { --method-delay: 360ms; }
 .method-marker {
   display: grid;
   width: var(--method-marker);
@@ -2136,25 +2137,51 @@ body.question-dialog-open { overflow: hidden; }
   background: var(--color-primary);
   color: #fff;
   font: 400 1.25rem/1 var(--font-display);
-  box-shadow: 0 0 0 4px #fff;
+  position: relative;
+  z-index: 1;
 }
 .method-stage h3 { margin: 0; color: var(--color-dark); font-size: clamp(1.45rem, 2.4vw, 2.5rem); line-height: 1.08; }
 .method-stage h3 em { display: block; color: var(--color-primary); font-style: normal; }
-.method-stage p { max-width: 40ch; margin: .55rem 0 0; line-height: 1.55; }
+.method-stage p { max-width: 40ch; margin: .55rem auto 0; line-height: 1.55; }
 @media (max-width: 820px) {
-  .method-timeline { display: block; }
-  .method-stage { grid-template-columns: var(--method-marker) minmax(0, 1fr); align-items: start; gap: .85rem; }
-  .method-stage + .method-stage { margin-top: 1.5rem; }
-  .method-timeline::before, .method-timeline::after {
+  .method-timeline { --method-gap: 1.5rem; grid-template-columns: 1fr; }
+  .method-stage {
+    grid-template-columns: var(--method-marker) minmax(0, 1fr);
+    align-items: start;
+    justify-items: start;
+    gap: .85rem;
+    text-align: start;
+  }
+  .method-stage p { margin-inline: 0; }
+  .method-timeline::before, .method-timeline::after { content: none; }
+  .method-stage:not(:last-child)::before, .method-stage:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: var(--method-half) calc(-1 * (var(--method-gap) + var(--method-half)));
     inset-inline-start: calc(var(--method-half) - 1px);
     width: 2px;
-    height: var(--method-length, calc(100% - var(--method-marker)));
+    background: #e6eaf0;
   }
-  .method-timeline::after { transform: scaleY(var(--method-progress, 1)); transform-origin: center top; transition: none; }
-  .method-stage:last-child { background: #fff; }
+  .method-stage:not(:last-child)::after { background: var(--color-accent); transform-origin: center top; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .method-timeline::after { transform: none; transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 821px) {
+    .method-timeline.is-progressing::after { animation: method-draw-inline 850ms ease-out both; }
+    .method-timeline.is-progressing .method-stage > div { animation: method-copy-in 550ms ease-out var(--method-delay, 0ms) both; }
+  }
+  @media (max-width: 820px) {
+    .method-stage.is-progressing:not(:last-child)::after { animation: method-draw-block 650ms ease-out both; }
+    .method-stage.is-progressing > div { animation: method-copy-in 500ms ease-out both; }
+  }
+}
+@keyframes method-draw-inline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes method-draw-block { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes method-copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 821px) {
+  .home-page-v34 #formules .comparison-wrap { display: none; }
 }
 
 /* Sport pages: distinct hero crops, with a shared reading rhythm. */

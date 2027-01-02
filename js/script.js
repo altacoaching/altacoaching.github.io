@@ -143,32 +143,17 @@ if (disciplinePlan && !prefersReducedMotion) {
   planObserver.observe(disciplinePlan);
 }
 
-/* The method line follows the viewport on mobile and draws once on desktop. */
-const methodTimeline = document.querySelector("#methode .method-timeline");
-if (methodTimeline && !prefersReducedMotion) {
-  const narrowMethod = window.matchMedia("(max-width: 820px)");
-  const lastMarker = methodTimeline.querySelector(".method-stage:last-child .method-marker");
-  let methodStarted = false;
-  let methodFrame = 0;
-  const updateMethod = () => {
-    methodFrame = 0;
-    const top = methodTimeline.getBoundingClientRect().top;
-    if (top < window.innerHeight * .82) methodStarted = true;
-    if (!narrowMethod.matches) {
-      methodTimeline.style.setProperty("--method-progress", methodStarted ? "1" : "0");
-      return;
+/* Desktop reveals the sequence; mobile reveals each step as it comes into view. */
+const methodTargets = document.querySelectorAll(".method-timeline, .method-stage");
+if (methodTargets.length && !prefersReducedMotion) {
+  const methodObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-progressing");
+      observer.unobserve(entry.target);
     }
-    const marker = lastMarker.getBoundingClientRect();
-    const length = Math.max(1, marker.top - top);
-    const progress = (window.innerHeight * .74 - top - marker.height / 2) / length;
-    methodTimeline.style.setProperty("--method-length", `${length}px`);
-    methodTimeline.style.setProperty("--method-progress", String(Math.min(1, Math.max(0, progress))));
-  };
-  const queueMethod = () => { if (!methodFrame) methodFrame = requestAnimationFrame(updateMethod); };
-  updateMethod();
-  window.addEventListener("scroll", queueMethod, { passive: true });
-  window.addEventListener("resize", queueMethod, { passive: true });
-  if ("ResizeObserver" in window) new ResizeObserver(queueMethod).observe(methodTimeline);
+  }, { threshold: .12 });
+  methodTargets.forEach((element) => methodObserver.observe(element));
 }
 
 /* Mobile scroll rollover — one centred card per section */
