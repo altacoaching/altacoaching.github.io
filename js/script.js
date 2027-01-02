@@ -133,6 +133,44 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
   : { threshold: 0.12 });
 document.querySelectorAll(".reveal, .qualification-reveal").forEach((element) => revealObserver.observe(element));
 
+const disciplinePlan = document.querySelector(".discipline-plan-cta");
+if (disciplinePlan && !prefersReducedMotion) {
+  const planObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    disciplinePlan.classList.add("has-entered");
+    observer.disconnect();
+  }, { threshold: .35 });
+  planObserver.observe(disciplinePlan);
+}
+
+/* The method line follows the viewport on mobile and draws once on desktop. */
+const methodTimeline = document.querySelector("#methode .method-timeline");
+if (methodTimeline && !prefersReducedMotion) {
+  const narrowMethod = window.matchMedia("(max-width: 820px)");
+  const lastMarker = methodTimeline.querySelector(".method-stage:last-child .method-marker");
+  let methodStarted = false;
+  let methodFrame = 0;
+  const updateMethod = () => {
+    methodFrame = 0;
+    const top = methodTimeline.getBoundingClientRect().top;
+    if (top < window.innerHeight * .82) methodStarted = true;
+    if (!narrowMethod.matches) {
+      methodTimeline.style.setProperty("--method-progress", methodStarted ? "1" : "0");
+      return;
+    }
+    const marker = lastMarker.getBoundingClientRect();
+    const length = Math.max(1, marker.top - top);
+    const progress = (window.innerHeight * .74 - top - marker.height / 2) / length;
+    methodTimeline.style.setProperty("--method-length", `${length}px`);
+    methodTimeline.style.setProperty("--method-progress", String(Math.min(1, Math.max(0, progress))));
+  };
+  const queueMethod = () => { if (!methodFrame) methodFrame = requestAnimationFrame(updateMethod); };
+  updateMethod();
+  window.addEventListener("scroll", queueMethod, { passive: true });
+  window.addEventListener("resize", queueMethod, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(queueMethod).observe(methodTimeline);
+}
+
 /* Mobile scroll rollover — one centred card per section */
 const scrollActiveGroups = [
   [...document.querySelectorAll("#coaching .service-row")],
